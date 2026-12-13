@@ -1,0 +1,24 @@
+[submodule "repos/mrwhite"]
+	path = repos/mrwhite
+	url = git@github.com:zepinto/mrwhite.git
+[submodule "repos/mimica"]
+	path = repos/mimica
+	url = git@github.com:zepinto/mimica.git
+[submodule "repos/between"]
+	path = repos/between
+	url = git@github.com:zepinto/between.git
+[submodule "repos/mutiny"]
+	path = repos/mutiny
+	url = git@github.com:zepinto/mutiny.git
+[submodule "repos/kraken"]
+	path = repos/kraken
+	url = git@github.com:zepinto/kraken.git
+[submodule "repos/trauteia"]
+	path = repos/trauteia
+	url = git@github.com:zepinto/trauteia.git
+[submodule "repos/mafia"]
+	path = repos/mafia
+	url = git@github.com:zepinto/mafia.git
+[submodule "repos/quizada"]
+	path = repos/quizada
+	url = git@github.com:zepinto/quizada.git

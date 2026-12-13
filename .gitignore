@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+.tmp/
+# generated from the submodules in repos/ by tools/import_games.py
+/games/
