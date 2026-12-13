@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass the Phone: eight party games for one phone</title>
+<meta name="description" content="Eight party games in one Android app: Mr White, Mímica, Trauteia, Quizada, Between, Mutiny, Mafia and Kraken. No accounts, no adverts.">
+<meta property="og:title" content="Pass the Phone">
+<meta property="og:description" content="Eight party games for one phone.">
+<meta property="og:image" content="https://zepinto.github.io/pass-the-phone/shots/hub.webp">
+<meta name="theme-color" content="#071530">
+<link rel="icon" type="image/svg+xml" href="icons/passthephone.svg">
+<style>
+@font-face { font-family: Fredoka; src: url(fredoka.ttf) format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { --night:#071530; --deep:#12305C; --dusk:#2B5E8E; --sky:#8FD0FF; --snow:#EAF4FF; --sun:#FFD166; --ink:#0B1B38; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family: Fredoka, system-ui, sans-serif; color: var(--snow); background: var(--night); line-height:1.5; font-size:18px; overflow-x:hidden; }
+a { color: var(--sky); }
+#snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; position:relative; }
+.langs { position:absolute; top:20px; right:24px; display:flex; gap:6px; z-index:6; }
+.langs button { font:inherit; font-size:15px; font-weight:500; color:var(--snow); background:rgba(255,255,255,.08); border:2px solid transparent; border-radius:999px; padding:6px 14px; cursor:pointer; }
+.langs button[aria-pressed=true] { border-color:var(--sky); background:rgba(143,208,255,.2); }
+.langs button:focus-visible, .btn:focus-visible, .card:focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
+
+.hero { position:relative; background: radial-gradient(1200px 500px at 80% -10%, rgba(143,208,255,.18), transparent 60%), linear-gradient(#071530, #12305C 55%, #2B5E8E); overflow:hidden; }
+.stars { position:absolute; inset:0; background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 42%, #fff 50%, transparent 51%), radial-gradient(1.6px 1.6px at 47% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 30%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 71% 8%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 36%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 6% 55%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 38% 26%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 55% 48%, #fff 50%, transparent 51%); opacity:.7; }
+.moon { position:absolute; top:70px; right:9%; width:92px; height:92px; border-radius:50%; background: radial-gradient(circle at 35% 35%, #fff, #dfeeff 60%, #b9d6f5); box-shadow:0 0 60px 18px rgba(200,228,255,.28); }
+.moon::before, .moon::after { content:""; position:absolute; border-radius:50%; background:rgba(120,160,205,.28); }
+.moon::before { width:18px; height:18px; top:22px; left:52px; } .moon::after { width:11px; height:11px; top:56px; left:30px; }
+.hero .wrap { display:grid; grid-template-columns: 1.15fr .85fr; gap:40px; align-items:center; padding-top:110px; padding-bottom:150px; z-index:2; }
+.brand { display:flex; align-items:center; gap:16px; }
+.brand img { width:76px; height:76px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+h1 { font-size: clamp(44px, 7vw, 76px); line-height:1; margin:0; font-weight:700; letter-spacing:-.5px; text-shadow:0 4px 0 rgba(7,21,48,.45); }
+.tag { font-size: clamp(22px, 3vw, 30px); color: var(--sky); font-weight:600; margin:22px 0 8px; }
+.lead { max-width:34em; margin:0 0 28px; color:#d5e6fb; }
+.btn { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:21px; text-decoration:none; color:var(--ink); background: linear-gradient(#FFE08F, var(--sun)); padding:15px 28px; border-radius:999px; box-shadow:0 7px 0 #C9962B, 0 16px 28px rgba(0,0,0,.35); transition: transform .08s, box-shadow .08s; }
+.btn:hover { transform: translateY(2px); box-shadow:0 5px 0 #C9962B, 0 12px 22px rgba(0,0,0,.35); }
+.btn:active { transform: translateY(7px); box-shadow:0 0 0 #C9962B; }
+.ghost { margin-left:18px; font-weight:600; white-space:nowrap; }
+.meta { font-size:15px; color:#a9c5e6; margin-top:20px; }
+.phone { border-radius:34px; padding:9px; background: linear-gradient(145deg, #23406b, #0a1730); box-shadow: 0 0 0 2px rgba(143,208,255,.25), 0 30px 60px rgba(0,0,0,.5); }
+.phone img { display:block; width:100%; height:auto; border-radius:26px; }
+.hero .phone { width:min(300px, 78vw); margin:0 auto; transform: rotate(3deg); }
+.hills { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:150px; z-index:1; display:block; }
+
+section { padding:70px 0 30px; position:relative; }
+.snowy { background: linear-gradient(#EAF4FF, #d9e9fb); color: var(--ink); }
+.snowy h2 { color: var(--deep); } .snowy .sub { color:#3b587f; }
+h2 { font-size: clamp(30px, 4.4vw, 44px); margin:0 0 6px; font-weight:700; }
+.sub { margin:0 0 34px; max-width:40em; color:#bcd6f2; }
+.grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:26px 22px; }
+.card { position:relative; display:flex; align-items:center; gap:16px; padding:20px 18px 16px; border-radius:24px; text-decoration:none; color:var(--snow); background: linear-gradient(160deg, #1d4a80, #12305C); border:2px solid rgba(143,208,255,.45); box-shadow:0 10px 24px rgba(18,48,92,.25); transition: transform .12s; }
+.card::before { content:""; position:absolute; top:-9px; left:22px; right:22px; height:18px; border-radius:12px 16px 10px 14px / 12px 12px 8px 8px; background:#fff; box-shadow: 26px 5px 0 -4px #fff, -18px 4px 0 -5px #fff; }
+.card:hover { transform: translateY(-3px); }
+.card img { flex:none; border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.3); }
+.card h3 { margin:0; font-size:23px; font-weight:700; } .card p { margin:2px 0 0; font-size:16px; color:#cfe3fa; line-height:1.35; }
+.card div { flex:1; min-width:0; }
+.chip { flex:none; font-size:14px; font-weight:600; background:rgba(143,208,255,.2); padding:5px 11px; border-radius:999px; white-space:nowrap; }
+
+.dark { background: linear-gradient(#12305C, #071530); }
+.gallery { display:flex; gap:26px; overflow-x:auto; padding:10px 24px 30px; margin:0 -24px; scroll-snap-type:x mandatory; }
+.gallery figure { flex:none; width:230px; margin:0; scroll-snap-align:center; text-align:center; }
+.gallery figcaption { margin-top:12px; font-weight:600; color:var(--sky); }
+.steps { display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; counter-reset: s; padding:0; margin:0 0 50px; list-style:none; }
+.steps li { counter-increment:s; background:#fff; border-radius:22px; padding:22px; box-shadow:0 8px 20px rgba(18,48,92,.12); }
+.steps li::before { content: counter(s); display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background: var(--deep); color:#fff; font-weight:700; font-size:20px; margin-bottom:10px; }
+.steps h3 { margin:0 0 4px; font-size:21px; color:var(--deep); } .steps p { margin:0; font-size:16px; }
+.notes { margin:0 0 40px; padding-left:1.2em; max-width:44em; } .notes li { margin:6px 0; }
+.snowy a { color:#1b5fa8; font-weight:600; }
+.snowy a.card { color:var(--snow); font-weight:400; }
+footer { background:#071530; text-align:center; padding:36px 24px 46px; color:#a9c5e6; font-size:15px; }
+footer p { margin:4px 0; }
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns:1fr; padding-top:90px; padding-bottom:130px; text-align:center; }
+  .brand { justify-content:center; } .lead { margin-left:auto; margin-right:auto; }
+  .ghost { display:block; margin:22px 0 0; }
+  .grid, .steps { grid-template-columns:1fr; }
+  .moon { display:none; }
+  h1 { text-align:left; }
+  .langs { right:50%; transform:translateX(50%); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .btn, .card { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="stars"></div><div class="moon"></div>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">English</button><button data-lang="pt" aria-pressed="false">Português</button><button data-lang="es" aria-pressed="false">Español</button>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="icons/passthephone.svg" alt=""><h1>Pass the Phone</h1></div>
+      <p class="tag">❄ <span data-t="tagline">Eight party games for one phone</span></p>
+      <p class="lead" data-t="lead">Put the phone in the middle of the table, pick a game and pass it round. No accounts, no adverts, nothing to buy.</p>
+      <a class="btn" href="https://github.com/zepinto/pass-the-phone/releases/latest">⬇ <span data-t="download">Download for Android</span></a>
+      <a class="ghost" href="https://github.com/zepinto/pass-the-phone" data-t="source">Source on GitHub</a>
+      <p class="meta" data-t="version">Version 1.0 · Android 8 or later · 27 MB</p>
+    </div>
+    <div class="phone"><img src="shots/hub.webp" alt="The list of games in the app, on a snowy night" width="540" height="1200"></div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 C200,30 380,110 620,70 C860,30 1040,100 1440,50 L1440,150 L0,150 Z" fill="#9cc4ea"/>
+    <g fill="#0E3B46"><path d="M150,92 l16,-44 l16,44 z M168,70 l-11,0 l11,-30 l11,30z"/><path d="M1180,84 l18,-50 l18,50 z"/><path d="M1232,88 l13,-36 l13,36 z"/><path d="M420,100 l12,-34 l12,34 z"/></g>
+    <path d="M0,118 C260,70 420,140 720,104 C1020,68 1180,130 1440,92 L1440,150 L0,150 Z" fill="#EAF4FF"/>
+  </svg>
+</header>
+
+<section class="snowy" id="games">
+  <div class="wrap">
+    <h2 data-t="games">The games</h2>
+    <p class="sub" data-t="gamesLead">Every game is also an app of its own. Here they all live behind one icon, under the same snow.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/zepinto/mrwhite">
+        <img src="icons/mrwhite.svg" alt="" width="64" height="64">
+        <div><h3>Mr White</h3><p data-t="g_mrwhite">Everyone gets a word. Find who got a different one.</p></div>
+        <span class="chip" title="players">👥 3–20</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/mimica">
+        <img src="icons/mimica.svg" alt="" width="64" height="64">
+        <div><h3>Mímica</h3><p data-t="g_mimica">Mime the word without a sound. Your team guesses.</p></div>
+        <span class="chip" title="players">👥 4+</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/trauteia">
+        <img src="icons/trauteia.svg" alt="" width="64" height="64">
+        <div><h3>Trauteia</h3><p data-t="g_trauteia">Hum the song in your headphones. Your team names it.</p></div>
+        <span class="chip" title="players">👥 4+</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/quizada">
+        <img src="icons/quizada.svg" alt="" width="64" height="64">
+        <div><h3>Quizada</h3><p data-t="g_quizada">A pub quiz: every team on its own phone, everybody at once.</p></div>
+        <span class="chip" title="players">👥 4+</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/between">
+        <img src="icons/between.svg" alt="" width="64" height="64">
+        <div><h3>Between</h3><p data-t="g_between">One clue. Guess where it lands on the scale.</p></div>
+        <span class="chip" title="players">👥 2–16</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/mutiny">
+        <img src="icons/mutiny.svg" alt="" width="64" height="64">
+        <div><h3>Mutiny</h3><p data-t="g_mutiny">Mutineers hide among the crew. Find them in five voyages.</p></div>
+        <span class="chip" title="players">👥 5–10</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/mafia">
+        <img src="icons/mafia.svg" alt="" width="64" height="64">
+        <div><h3>Mafia</h3><p data-t="g_mafia">The town against the Mafia. The phone is the narrator.</p></div>
+        <span class="chip" title="players">👥 5–16</span>
+      </a>
+      <a class="card" href="https://github.com/zepinto/kraken">
+        <img src="icons/kraken.svg" alt="" width="64" height="64">
+        <div><h3>Kraken</h3><p data-t="g_kraken">Two crews, one sea chart, two phones. Don't wake the Kraken.</p></div>
+        <span class="chip" title="players">👥 2+</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="snowy" id="install" style="padding-top:50px">
+  <div class="wrap">
+    <h2 data-t="install">How to install</h2>
+    <p class="sub"></p>
+    <ol class="steps">
+      <li><h3 data-t="s1t">Download</h3><p><span data-t="s1">Get the APK from the releases page, on the phone itself.</span> <a href="https://github.com/zepinto/pass-the-phone/releases/latest">PassThePhone-1.0.apk</a></p></li>
+      <li><h3 data-t="s2t">Allow</h3><p data-t="s2">Android asks whether to install apps from this source. Say yes: the app is not on the Play Store.</p></li>
+      <li><h3 data-t="s3t">Play</h3><p data-t="s3">Open Pass the Phone, pick a game and gather everyone round.</p></li>
+    </ol>
+    <h2 data-t="notes">Good to know</h2>
+    <ul class="notes">
+      <li data-t="n1">Trauteia and the music round of Quizada play 30 second previews from Deezer, so they need internet.</li><li data-t="n2">Kraken and Quizada use more than one phone: the others need the app too.</li><li data-t="n3">English, Portuguese and Spanish, in every game.</li><li data-t="n4">A personal project, shared among friends. The code of every game is open.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark" id="looks">
+  <div class="wrap">
+    <h2 data-t="looks">How it looks</h2>
+    <p class="sub"></p>
+    <div class="gallery" tabindex="0">
+      <figure><div class="phone"><img src="shots/mrwhite.webp" alt="Mr White" loading="lazy" width="540" height="1200"></div><figcaption>Mr White</figcaption></figure>
+      <figure><div class="phone"><img src="shots/trauteia.webp" alt="Trauteia" loading="lazy" width="540" height="1200"></div><figcaption>Trauteia</figcaption></figure>
+      <figure><div class="phone"><img src="shots/quiz.webp" alt="Quizada" loading="lazy" width="540" height="1200"></div><figcaption>Quizada</figcaption></figure>
+      <figure><div class="phone"><img src="shots/between.webp" alt="Between" loading="lazy" width="540" height="1200"></div><figcaption>Between</figcaption></figure>
+      <figure><div class="phone"><img src="shots/mafia2.webp" alt="Mafia" loading="lazy" width="540" height="1200"></div><figcaption>Mafia</figcaption></figure>
+      <figure><div class="phone"><img src="shots/kraken.webp" alt="Kraken" loading="lazy" width="540" height="1200"></div><figcaption>Kraken</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-t="footer">Made for long nights with friends.</p>
+  <p><a href="https://github.com/zepinto/pass-the-phone">github.com/zepinto/pass-the-phone</a></p>
+</footer>
+
+<script>
+const T = {"en":{"tagline":"Eight party games for one phone","lead":"Put the phone in the middle of the table, pick a game and pass it round. No accounts, no adverts, nothing to buy.","download":"Download for Android","version":"Version 1.0 · Android 8 or later · 27 MB","source":"Source on GitHub","games":"The games","gamesLead":"Every game is also an app of its own. Here they all live behind one icon, under the same snow.","players":"players","looks":"How it looks","install":"How to install","s1t":"Download","s1":"Get the APK from the releases page, on the phone itself.","s2t":"Allow","s2":"Android asks whether to install apps from this source. Say yes: the app is not on the Play Store.","s3t":"Play","s3":"Open Pass the Phone, pick a game and gather everyone round.","notes":"Good to know","n1":"Trauteia and the music round of Quizada play 30 second previews from Deezer, so they need internet.","n2":"Kraken and Quizada use more than one phone: the others need the app too.","n3":"English, Portuguese and Spanish, in every game.","n4":"A personal project, shared among friends. The code of every game is open.","footer":"Made for long nights with friends.","cap_mrwhite":"Mr White","cap_trauteia":"Trauteia","cap_quiz":"Quizada","cap_between":"Between","cap_mafia2":"Mafia","cap_kraken":"Kraken","g_mrwhite":"Everyone gets a word. Find who got a different one.","g_mimica":"Mime the word without a sound. Your team guesses.","g_trauteia":"Hum the song in your headphones. Your team names it.","g_quizada":"A pub quiz: every team on its own phone, everybody at once.","g_between":"One clue. Guess where it lands on the scale.","g_mutiny":"Mutineers hide among the crew. Find them in five voyages.","g_mafia":"The town against the Mafia. The phone is the narrator.","g_kraken":"Two crews, one sea chart, two phones. Don't wake the Kraken."},"pt":{"tagline":"Oito jogos de festa num só telemóvel","lead":"Põe o telemóvel no meio da mesa, escolhe um jogo e passa-o de mão em mão. Sem contas, sem anúncios, sem nada para comprar.","download":"Descarregar para Android","version":"Versão 1.0 · Android 8 ou posterior · 27 MB","source":"Código no GitHub","games":"Os jogos","gamesLead":"Cada jogo também existe como aplicação própria. Aqui vivem todos atrás de um só ícone, debaixo da mesma neve.","players":"jogadores","looks":"Como é","install":"Como instalar","s1t":"Descarrega","s1":"Vai buscar o APK à página das versões, no próprio telemóvel.","s2t":"Permite","s2":"O Android pergunta se pode instalar aplicações desta origem. Diz que sim: a aplicação não está na Play Store.","s3t":"Joga","s3":"Abre o Pass the Phone, escolhe um jogo e junta toda a gente.","notes":"Convém saber","n1":"O Trauteia e a ronda de música do Quizada tocam excertos de 30 segundos do Deezer, por isso precisam de internet.","n2":"O Kraken e o Quizada usam mais do que um telemóvel: os outros também precisam da aplicação.","n3":"Inglês, português e espanhol, em todos os jogos.","n4":"Um projeto pessoal, partilhado entre amigos. O código de todos os jogos é aberto.","footer":"Feito para noites longas com amigos.","cap_mrwhite":"Mr White","cap_trauteia":"Trauteia","cap_quiz":"Quizada","cap_between":"Between","cap_mafia2":"Mafia","cap_kraken":"Kraken","g_mrwhite":"Todos recebem uma palavra. Descobre quem recebeu outra.","g_mimica":"Faz a mímica sem um som. A tua equipa adivinha.","g_trauteia":"Trauteia a música dos auscultadores. A tua equipa adivinha.","g_quizada":"Quiz de bar: cada equipa no seu telemóvel, todos ao mesmo tempo.","g_between":"Uma pista. Adivinha onde cai na escala.","g_mutiny":"Há amotinados na tripulação. Descobre-os em cinco viagens.","g_mafia":"A vila contra a Máfia. O telemóvel é o narrador.","g_kraken":"Duas tripulações, um mapa, dois telemóveis. Não acordes o Kraken."},"es":{"tagline":"Ocho juegos de fiesta en un solo teléfono","lead":"Pon el teléfono en medio de la mesa, elige un juego y pásalo de mano en mano. Sin cuentas, sin anuncios, sin nada que comprar.","download":"Descargar para Android","version":"Versión 1.0 · Android 8 o posterior · 27 MB","source":"Código en GitHub","games":"Los juegos","gamesLead":"Cada juego existe también como aplicación propia. Aquí viven todos detrás de un solo icono, bajo la misma nieve.","players":"jugadores","looks":"Cómo es","install":"Cómo instalar","s1t":"Descarga","s1":"Baja el APK de la página de versiones, en el propio teléfono.","s2t":"Permite","s2":"Android pregunta si puede instalar aplicaciones de este origen. Di que sí: la aplicación no está en Play Store.","s3t":"Juega","s3":"Abre Pass the Phone, elige un juego y reúne a todos.","notes":"Conviene saber","n1":"Trauteia y la ronda de música de Quizada reproducen fragmentos de 30 segundos de Deezer, así que necesitan internet.","n2":"Kraken y Quizada usan más de un teléfono: los demás también necesitan la aplicación.","n3":"Inglés, portugués y español, en todos los juegos.","n4":"Un proyecto personal, compartido entre amigos. El código de todos los juegos es abierto.","footer":"Hecho para noches largas con amigos.","cap_mrwhite":"Mr White","cap_trauteia":"Trauteia","cap_quiz":"Quizada","cap_between":"Between","cap_mafia2":"Mafia","cap_kraken":"Kraken","g_mrwhite":"Todos reciben una palabra. Descubre quién recibió otra.","g_mimica":"Haz la mímica sin un sonido. Tu equipo adivina.","g_trauteia":"Tararea la canción de tus auriculares. Tu equipo la adivina.","g_quizada":"Quiz de bar: cada equipo en su teléfono, todos a la vez.","g_between":"Una pista. Adivina dónde cae en la escala.","g_mutiny":"Hay amotinados en la tripulación. Descúbrelos en cinco viajes.","g_mafia":"El pueblo contra la Mafia. El teléfono es el narrador.","g_kraken":"Dos tripulaciones, un mapa, dos teléfonos. No despiertes al Kraken."}};
+function setLang(l) {
+  if (!T[l]) l = 'en';
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e => { const s = T[l][e.dataset.t]; if (s) e.textContent = s; });
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+setLang(new URLSearchParams(location.search).get('lang') || saved || (navigator.language || 'en').slice(0, 2));
+
+// the snow: a few dozen flakes that drift down, as in the app
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  let w, h, flakes = [];
+  function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: 0.02 + Math.random() * 0.05, p: Math.random() * 6.28 });
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    x.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.p += dt;
+      if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+      x.beginPath();
+      x.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r / 6) + ')';
+      x.shadowColor = 'rgba(60,110,170,.55)'; x.shadowBlur = 3;
+      x.arc(f.x * w + Math.sin(f.p) * 14, f.y * h, f.r, 0, 6.28); x.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

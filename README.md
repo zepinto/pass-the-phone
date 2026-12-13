@@ -1,5 +1,7 @@
 # Pass the Phone
 
+**[zepinto.github.io/pass-the-phone](https://zepinto.github.io/pass-the-phone/)**: the page of the app, with the download.
+
 All the pass-the-phone party games in one Android app, with a winter look: Mr White, Mímica, Trauteia, Quizada, Between,
 Mutiny, Mafia and Kraken. The first screen is the list of games on a snowy night; tap one to play it, and the Back
 button brings you to the list again. Snow falls over every screen of every game.
@@ -62,3 +64,8 @@ Winter lives in the app module alone, so it can be changed or removed without to
 
 The Fredoka typeface is under the SIL Open Font License (`licenses/OFL-Fredoka.txt`). Each game has its own notes
 about its sounds and assets in its repository.
+
+## The web page
+
+`docs/` is the page served by GitHub Pages: one `index.html` (English, Portuguese and Spanish), the screenshots and the
+icons of the games. `python3 tools/site_icons.py` makes the icons again from the launcher icons of the games.
