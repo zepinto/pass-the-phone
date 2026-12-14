@@ -16,7 +16,7 @@ import re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GAMES = ["mrwhite", "mimica", "between", "mutiny", "kraken", "trauteia", "mafia", "quizada"]  # = last part of com.zepinto.<key>
+GAMES = ["mrwhite", "mimica", "between", "mutiny", "kraken", "trauteia", "mafia", "quizada", "aponta", "peta"]  # = last part of com.zepinto.<key>
 RES_DIRS = ("raw", "font", "drawable")
 SKIP = {"ic_launcher_monochrome.xml"}
 RES_REF = re.compile(r"@(drawable|string|font|raw|color)/([A-Za-z0-9_]+)")

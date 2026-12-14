@@ -22,3 +22,9 @@
 [submodule "repos/quizada"]
 	path = repos/quizada
 	url = git@github.com:zepinto/quizada.git
+[submodule "repos/aponta"]
+	path = repos/aponta
+	url = git@github.com:zepinto/aponta.git
+[submodule "repos/peta"]
+	path = repos/peta
+	url = git@github.com:zepinto/peta.git

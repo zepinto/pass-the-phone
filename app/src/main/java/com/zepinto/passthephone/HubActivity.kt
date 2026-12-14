@@ -109,6 +109,18 @@ private val games = listOf(
         mapOf("en" to "A pub quiz: every team on its own phone, everybody at once.", "pt" to "Quiz de bar: cada equipa no seu telemóvel, todos ao mesmo tempo.", "es" to "Quiz de bar: cada equipo en su teléfono, todos a la vez."),
     ),
     Game(
+        "aponta", com.zepinto.aponta.R.string.aponta_app_name,
+        com.zepinto.aponta.R.drawable.aponta_ic_launcher_background, com.zepinto.aponta.R.drawable.aponta_ic_launcher_foreground,
+        "3–16",
+        mapOf("en" to "Who is most likely to…? Everybody points.", "pt" to "Quem é o mais provável de…? Todos apontam.", "es" to "¿Quién es más probable que…? Todos señalan."),
+    ),
+    Game(
+        "peta", com.zepinto.peta.R.string.peta_app_name,
+        com.zepinto.peta.R.drawable.peta_ic_launcher_background, com.zepinto.peta.R.drawable.peta_ic_launcher_foreground,
+        "3–12",
+        mapOf("en" to "Two truths and a fib. Can they spot it?", "pt" to "Duas verdades e uma peta. Quem a apanha?", "es" to "Dos verdades y una trola. ¿Quién la pilla?"),
+    ),
+    Game(
         "between", com.zepinto.between.R.string.between_app_name,
         com.zepinto.between.R.drawable.between_ic_launcher_background, com.zepinto.between.R.drawable.between_ic_launcher_foreground,
         "2–16",

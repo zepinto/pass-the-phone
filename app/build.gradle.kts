@@ -12,8 +12,8 @@ android {
         applicationId = "com.zepinto.passthephone"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {
@@ -44,6 +44,8 @@ dependencies {
     implementation(project(":games:trauteia"))
     implementation(project(":games:mafia"))
     implementation(project(":games:quizada"))
+    implementation(project(":games:aponta"))
+    implementation(project(":games:peta"))
 
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.compose.ui:ui")

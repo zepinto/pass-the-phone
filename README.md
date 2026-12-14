@@ -2,8 +2,8 @@
 
 **[zepinto.github.io/pass-the-phone](https://zepinto.github.io/pass-the-phone/)**: the page of the app, with the download.
 
-All the pass-the-phone party games in one Android app, with a winter look: Mr White, Mímica, Trauteia, Quizada, Between,
-Mutiny, Mafia and Kraken. The first screen is the list of games on a snowy night; tap one to play it, and the Back
+All the pass-the-phone party games in one Android app, with a winter look: Mr White, Mímica, Trauteia, Quizada, Aponta!,
+Peta, Between, Mutiny, Mafia and Kraken. The first screen is the list of games on a snowy night; tap one to play it, and the Back
 button brings you to the list again. Snow falls over every screen of every game.
 
 The games are not copied here. Each one is a git submodule in `repos/`, and is the same code as its own app:
@@ -14,6 +14,8 @@ The games are not copied here. Each one is a git submodule in `repos/`, and is t
 | Mímica | 4 or more, in teams | [zepinto/mimica](https://github.com/zepinto/mimica) |
 | Trauteia | 4 or more, in teams, with headphones | [zepinto/trauteia](https://github.com/zepinto/trauteia) |
 | Quizada | 2 or more teams, a phone each | [zepinto/quizada](https://github.com/zepinto/quizada) |
+| Aponta! | 3–16 | [zepinto/aponta](https://github.com/zepinto/aponta) |
+| Peta | 3–12 | [zepinto/peta](https://github.com/zepinto/peta) |
 | Between | 2–16 | [zepinto/between](https://github.com/zepinto/between) |
 | Mutiny | 5–10 | [zepinto/mutiny](https://github.com/zepinto/mutiny) |
 | Mafia | 5–16 | [zepinto/mafia](https://github.com/zepinto/mafia) |

@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 A = "{http://schemas.android.com/apk/res/android}"
 AAPT = "{http://schemas.android.com/aapt}"
-GAMES = ["mrwhite", "mimica", "trauteia", "quizada", "between", "mutiny", "mafia", "kraken"]
+GAMES = ["mrwhite", "mimica", "trauteia", "quizada", "aponta", "peta", "between", "mutiny", "mafia", "kraken"]
 
 
 def colour(value):
