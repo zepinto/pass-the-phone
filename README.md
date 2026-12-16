@@ -3,7 +3,7 @@
 **[zepinto.github.io/pass-the-phone](https://zepinto.github.io/pass-the-phone/)**: the page of the app, with the download.
 
 All the pass-the-phone party games in one Android app, with a winter look: Mr White, Mímica, Trauteia, Quizada, Aponta!,
-Peta, Between, Mutiny, Mafia and Kraken. The first screen is the list of games on a snowy night; tap one to play it, and the Back
+Peta, Testa, Sussurra, Between, Mutiny, Mafia and Kraken. The first screen is the list of games on a snowy night; tap one to play it, and the Back
 button brings you to the list again. Snow falls over every screen of every game.
 
 The games are not copied here. Each one is a git submodule in `repos/`, and is the same code as its own app:
@@ -16,6 +16,8 @@ The games are not copied here. Each one is a git submodule in `repos/`, and is t
 | Quizada | 2 or more teams, a phone each | [zepinto/quizada](https://github.com/zepinto/quizada) |
 | Aponta! | 3–16 | [zepinto/aponta](https://github.com/zepinto/aponta) |
 | Peta | 3–12 | [zepinto/peta](https://github.com/zepinto/peta) |
+| Testa | 3–12, with post-its | [zepinto/testa](https://github.com/zepinto/testa) |
+| Sussurra | 3–20, in a circle | [zepinto/sussurra](https://github.com/zepinto/sussurra) |
 | Between | 2–16 | [zepinto/between](https://github.com/zepinto/between) |
 | Mutiny | 5–10 | [zepinto/mutiny](https://github.com/zepinto/mutiny) |
 | Mafia | 5–16 | [zepinto/mafia](https://github.com/zepinto/mafia) |
@@ -43,6 +45,11 @@ so that several apps can live in one:
 Each game keeps its own saved players and settings (they are stored under the game's name), separate from the ones of
 its own app if that is installed too. The app asks for the permissions of the games that need them: internet for
 the song previews of Trauteia and Quizada, and nearby devices (Bluetooth, Wi-Fi) for the phones of Kraken and Quizada.
+
+Kraken and Quizada can also show the game on a TV: the host phone serves a page that any browser on the same Wi-Fi
+opens (the TV's own, or a computer connected to it), with the board or the questions and scores, big and animated,
+with sound. That page comes from [zepinto/tvscreen](https://github.com/zepinto/tvscreen), one more submodule in
+`repos/tvscreen`, which the two games share.
 
 To take a new version of a game:
 

@@ -121,6 +121,18 @@ private val games = listOf(
         mapOf("en" to "Two truths and a fib. Can they spot it?", "pt" to "Duas verdades e uma peta. Quem a apanha?", "es" to "Dos verdades y una trola. ¿Quién la pilla?"),
     ),
     Game(
+        "testa", com.zepinto.testa.R.string.testa_app_name,
+        com.zepinto.testa.R.drawable.testa_ic_launcher_background, com.zepinto.testa.R.drawable.testa_ic_launcher_foreground,
+        "3–12",
+        mapOf("en" to "A word on your forehead. Ask until you know who you are.", "pt" to "Uma palavra na testa. Pergunta até saberes quem és.", "es" to "Una palabra en la frente. Pregunta hasta saber quién eres."),
+    ),
+    Game(
+        "sussurra", com.zepinto.sussurra.R.string.sussurra_app_name,
+        com.zepinto.sussurra.R.drawable.sussurra_ic_launcher_background, com.zepinto.sussurra.R.drawable.sussurra_ic_launcher_foreground,
+        "3–20",
+        mapOf("en" to "Whisper a phrase round the table. What comes out?", "pt" to "Uma frase sussurrada à volta da mesa. O que sai no fim?", "es" to "Una frase susurrada alrededor de la mesa. ¿Qué sale al final?"),
+    ),
+    Game(
         "between", com.zepinto.between.R.string.between_app_name,
         com.zepinto.between.R.drawable.between_ic_launcher_background, com.zepinto.between.R.drawable.between_ic_launcher_foreground,
         "2–16",

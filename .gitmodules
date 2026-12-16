@@ -28,3 +28,12 @@
 [submodule "repos/peta"]
 	path = repos/peta
 	url = git@github.com:zepinto/peta.git
+[submodule "repos/testa"]
+	path = repos/testa
+	url = git@github.com:zepinto/testa.git
+[submodule "repos/sussurra"]
+	path = repos/sussurra
+	url = git@github.com:zepinto/sussurra.git
+[submodule "repos/tvscreen"]
+	path = repos/tvscreen
+	url = git@github.com:zepinto/tvscreen.git

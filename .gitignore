@@ -8,3 +8,4 @@ local.properties
 .tmp/
 # generated from the submodules in repos/ by tools/import_games.py
 /games/
+__pycache__/

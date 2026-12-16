@@ -23,6 +23,9 @@ val imported = providers.exec {
 if (imported.isNotBlank()) println(imported.trim())
 
 include(":app")
+// The TV page library (com.zepinto.tvscreen) that Kraken and Quizada use: a git submodule in repos/tvscreen.
+include(":tvscreen")
+project(":tvscreen").projectDir = file("repos/tvscreen/tvscreen")
 include(":games:mrwhite")
 include(":games:mimica")
 include(":games:between")
@@ -33,3 +36,5 @@ include(":games:mafia")
 include(":games:quizada")
 include(":games:aponta")
 include(":games:peta")
+include(":games:testa")
+include(":games:sussurra")
